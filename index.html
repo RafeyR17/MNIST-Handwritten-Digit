@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNIST Explorer | Handwritten Digit Recognition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body class="dark-mode">
+    <div id="app">
+        <header>
+            <nav class="glass-nav">
+                <div class="logo">
+                    <span class="logo-icon">0</span>
+                    <h1>MNIST<span>Explorer</span></h1>
+                </div>
+                <div class="nav-links">
+                    <button class="nav-btn active" data-tab="intro">Home</button>
+                    <button class="nav-btn" data-tab="draw">Draw & Predict</button>
+                    <button class="nav-btn" data-tab="train">Train Model</button>
+                    <button class="nav-btn" data-tab="visualize">Visualizations</button>
+                    <button class="nav-btn" data-tab="quiz">Quiz</button>
+                    <button class="nav-btn" data-tab="about">About</button>
+                </div>
+                <div class="nav-actions">
+                    <button id="theme-toggle" class="icon-btn">
+                        <svg class="sun-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.39.39-1.03 0-1.41z" />
+                        </svg>
+                        <svg class="moon-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M12.12 22c4.75 0 8.63-3.88 8.63-8.63 0-2.4-.98-4.58-2.56-6.14-.54-.54-1.44-.09-1.35.67.43 3.61-1.11 7.15-4.11 9.4-1.99 1.5-4.4 2.19-6.73 2.05-.76-.04-1.22.84-.71 1.4 1.76 2 4.15 3.25 6.84 3.25z" />
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main id="main-content">
+            <!-- Introduction Tab -->
+            <section id="intro-tab" class="tab-content active">
+                <div class="content-wrapper">
+                    <div class="hero-section">
+                        <h2>Explore the World of <br><span class="gradient-text">MNIST Digits</span></h2>
+                        <p class="description">
+                            The MNIST dataset is a collection of 70,000 grayscale images of handwritten digits 0-9.
+                            It's the "Hello World" of Machine Learning, used worldwide to train image processing
+                            systems.
+                        </p>
+                        <div class="stats-grid">
+                            <div class="stat-card glass" title="Total number of handwritten digit images">
+                                <span class="stat-value">70,000</span>
+                                <span class="stat-label">Total Images</span>
+                            </div>
+                            <div class="stat-card glass" title="Each image is a 28x28 grayscale matrix">
+                                <span class="stat-value">28x28</span>
+                                <span class="stat-label">Pixel Resolution</span>
+                            </div>
+                            <div class="stat-card glass" title="How the data is divided for training and testing">
+                                <span class="stat-value">60:10k</span>
+                                <span class="stat-label">Train/Test Split</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="samples-section">
+                        <div class="section-header">
+                            <h3>Dataset Samples</h3>
+                            <div class="filters">
+                                <select id="digit-filter" class="glass-select">
+                                    <option value="all">All Digits</option>
+                                    <option value="0">0</option>
+                                    <option value="1">1</option>
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                    <option value="6">6</option>
+                                    <option value="7">7</option>
+                                    <option value="8">8</option>
+                                    <option value="9">9</option>
+                                </select>
+                                <button id="refresh-samples" class="btn secondary">Refresh</button>
+                            </div>
+                        </div>
+                        <div id="samples-grid" class="samples-grid glass">
+                            <div class="loader-container">
+                                <div class="loader"></div>
+                                <p>Loading MNIST data...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Drawing Tab -->
+            <section id="draw-tab" class="tab-content">
+                <div class="content-wrapper">
+                    <div class="section-title-box">
+                        <h2>Draw & Predict</h2>
+                        <span class="badge info-badge"
+                            title="Draw any digit and see if the AI can recognize it!">Interactive AI</span>
+                    </div>
+
+                    <div class="canvas-container-main">
+                        <div class="canvas-toolbar glass">
+                            <button id="brush-tool" class="tool-btn active" title="Brush (B)">🖌️</button>
+                            <button id="eraser-tool" class="tool-btn" title="Eraser (E)">🧹</button>
+                            <button id="clear-canvas" class="tool-btn" title="Clear Canvas">🗑️</button>
+                            <button id="invert-canvas" class="tool-btn" title="Invert Colors">🌓</button>
+                            <hr>
+                            <label for="image-upload" class="tool-btn" title="Upload Image">📁</label>
+                            <input type="file" id="image-upload" accept="image/*" hidden>
+                        </div>
+                        <div class="canvas-workspace">
+                            <div id="p5-canvas-container"></div>
+                            <div class="preview-area glass">
+                                <h4>28x28 Preview</h4>
+                                <p class="small-text">This is what the AI actually "sees".</p>
+                                <div id="matrix-preview"></div>
+                                <div class="action-btns">
+                                    <button id="predict-btn" class="btn primary large">🔍 Predict Digit</button>
+                                    <button id="download-canvas" class="btn secondary" title="Save as PNG">📥
+                                        Download</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="prediction-result" class="prediction-result glass hidden"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Training Tab -->
+            <section id="train-tab" class="tab-content">
+                <div class="content-wrapper">
+                    <div class="section-title-box">
+                        <h2>Train Your Model</h2>
+                        <span class="badge" title="CNNs are better at image recognition">Premium Architecture</span>
+                    </div>
+
+                    <div class="training-layout">
+                        <div class="training-controls glass">
+                            <h3>Configuration</h3>
+                            <div class="control-group">
+                                <label>Architecture <span class="info-icon"
+                                        title="CNN uses spatial features; MLP is a simpler flat network">ⓘ</span></label>
+                                <select id="model-type" class="glass-select">
+                                    <option value="cnn">ConvNet (CNN)</option>
+                                    <option value="mlp">Multi-Layer Perceptron</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label>Epochs: <span id="epochs-val" class="highlight">10</span></label>
+                                <input type="range" id="epochs-slider" min="1" max="50" value="10">
+                            </div>
+                            <div class="control-group">
+                                <label>Batch Size: <span id="batch-val" class="highlight">32</span></label>
+                                <input type="range" id="batch-slider" min="16" max="128" step="16" value="32">
+                            </div>
+                            <div class="control-group">
+                                <label>Learning Rate: <span class="highlight">0.001</span></label>
+                                <select class="glass-select small">
+                                    <option value="0.001">0.001 (Recommended)</option>
+                                    <option value="0.01">0.01 (Fast)</option>
+                                    <option value="0.0001">0.0001 (Fine)</option>
+                                </select>
+                            </div>
+                            <div class="btn-group-training">
+                                <button id="start-training" class="btn btn-action primary">🚀 Start Training</button>
+                                <button id="load-pretrained" class="btn btn-action secondary">📦 Load
+                                    Pre-trained</button>
+                                <button id="export-model" class="btn secondary small" title="Download model as JSON">💾
+                                    Export JSON</button>
+                            </div>
+                        </div>
+                        <div class="training-viz glass">
+                            <div id="tfjs-vis-container">
+                                <div class="placeholder-text">Training visualizations will appear here.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualizations Tab -->
+            <section id="visualize-tab" class="tab-content">
+                <div class="content-wrapper">
+                    <h2>Insights & Projections</h2>
+                    <div class="viz-grid">
+                        <div class="viz-card glass">
+                            <h3>t-SNE / PCA Projection</h3>
+                            <p class="card-desc">Mapping 784-dimensional pixels into a 2D space to see how different
+                                digits group together.</p>
+                            <div id="tsne-plot"></div>
+                        </div>
+                        <div class="viz-card glass">
+                            <h3>Average Intensity Heatmaps</h3>
+                            <p class="card-desc">The composite "average image" for each digit class. Shows unique stroke
+                                characteristics.</p>
+                            <div id="heatmaps-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Tab -->
+            <section id="quiz-tab" class="tab-content">
+                <div class="content-wrapper quiz-wrapper">
+                    <div class="hero-section center">
+                        <h2>Digit Guessing Quiz</h2>
+                        <p class="description">Can you beat the AI? Guess the digit before revelation!</p>
+                    </div>
+
+                    <div class="quiz-container glass">
+                        <div class="quiz-game">
+                            <div class="quiz-display">
+                                <canvas id="quiz-canvas" width="280" height="280"></canvas>
+                                <div class="quiz-controls">
+                                    <h4>What digit is this?</h4>
+                                    <div class="quiz-options">
+                                        <button class="quiz-opt" data-val="0">0</button>
+                                        <button class="quiz-opt" data-val="1">1</button>
+                                        <button class="quiz-opt" data-val="2">2</button>
+                                        <button class="quiz-opt" data-val="3">3</button>
+                                        <button class="quiz-opt" data-val="4">4</button>
+                                        <button class="quiz-opt" data-val="5">5</button>
+                                        <button class="quiz-opt" data-val="6">6</button>
+                                        <button class="quiz-opt" data-val="7">7</button>
+                                        <button class="quiz-opt" data-val="8">8</button>
+                                        <button class="quiz-opt" data-val="9">9</button>
+                                    </div>
+                                    <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+                                    <button id="next-quiz" class="btn secondary">Next Image</button>
+                                </div>
+                            </div>
+                            <div class="quiz-stats glass">
+                                <h4>Your Score: <span id="user-score" class="gradient-text">0/0</span></h4>
+                                <h4>AI Accuracy: <span id="ai-accuracy" class="gradient-text">0%</span></h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Tab -->
+            <section id="about-tab" class="tab-content">
+                <div class="content-wrapper">
+                    <div class="about-grid">
+                        <div class="about-card glass">
+                            <h2>The Science Behind</h2>
+                            <p>MNIST (Modified National Institute of Standards and Technology) is a benchmark dataset in
+                                the world of computer vision. It consists of 70,000 images representing handwritten
+                                digits from 500 different writers.</p>
+                            <div class="concept-boxes">
+                                <div class="concept glass">
+                                    <h4>Convolutional Layers</h4>
+                                    <p>Filters that slide over the image to detect edges, curves, and patterns.</p>
+                                    <button id="view-filters-btn" class="btn secondary x-small">View Filters</button>
+                                </div>
+                                <div class="concept glass">
+                                    <h4>Activation (ReLU)</h4>
+                                    <p>Introduces non-linearity, helping the model learn complex relationships.</p>
+                                </div>
+                                <div class="concept glass">
+                                    <h4>Softmax</h4>
+                                    <p>Converts outputs into probabilities that sum to 100%.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="about-card glass">
+                            <h2>Resources</h2>
+                            <ul class="resource-links">
+                                <li>
+                                    <a href="http://yann.lecun.com/exdb/mnist/" target="_blank">
+                                        <span class="icon">📄</span>
+                                        <div>
+                                            <strong>LeCun et al. (1998)</strong>
+                                            <p>The original paper describing the dataset.</p>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.tensorflow.org/js" target="_blank">
+                                        <span class="icon">📦</span>
+                                        <div>
+                                            <strong>TensorFlow.js</strong>
+                                            <p>The library powering this explorer.</p>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://p5js.org/" target="_blank">
+                                        <span class="icon">🎨</span>
+                                        <div>
+                                            <strong>p5.js</strong>
+                                            <p>Used for the interactive drawing canvas.</p>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2026 MNIST Explorer | Premium Educational Project</p>
+                <p class="small">Built with passion by Antigravity AI</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>
