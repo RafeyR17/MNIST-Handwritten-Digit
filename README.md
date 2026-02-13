@@ -77,4 +77,4 @@ The MNIST Explorer is designed not just as a tool, but as a learning platform. E
 
 ---
 
-Built with ❤️ by [Your Name/Antigravity AI]
+Built with ❤️ by Rafey
